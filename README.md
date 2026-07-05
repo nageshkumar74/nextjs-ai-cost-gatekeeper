@@ -12,46 +12,50 @@ Every engineering team deploying autonomous AI agents or recursive LLM chains fa
 
 An unhandled edge case or an infinite context loop triggers, your agent starts calling downstream LLM APIs recursively, and within hours, you are hit with a massive, unexpected invoice. Standard monthly billing provider caps act too late—they trip after the financial damage is already done.
 
-Sentinel Matrix stops this by acting as a sub-5ms proxy firewall between your Next.js application layer and your vector/LLM backends.
+---
+
+## ⚙️ Core Architecture: How It Prevents the Spike
+
+Standard billing notifications (like OpenAI's usage alerts) often suffer from synchronization lag—sometimes taking hours to reflect. Sentinel Matrix cuts this out by acting as an **In-Line Edge Proxy Layer**:
+
+1. **Interception:** Outbound agent requests are routed through the proxy firewall mesh.
+2. **Token Calculation (Sub-5ms):** Instantly calculates token weight and estimated micro-transaction cost using localized pricing grids before forwarding to providers.
+3. **Circuit Breaker:** If the accumulated session burn hits your configured budget ceiling or single burst thresholds, the engine instantly injects a `HALT_PIPELINE` termination sequence, blocking the thread from executing further recursive API loops.
 
 ---
 
-## 💎 Features of the Sentinel Matrix Node
+## ✨ Key Capabilities & System Features
 
-* **Pre-Flight Estimation Engine:** Automatically calculates semantic prompt token weights *before* requests hit the LLM providers.
-* **Instant Autonomous Kill-Switch (`HALT_PIPELINE`):** Automatically wipes dirty token strings and locks the routing environment if a context stream hits the 1,000,000 token threshold or breaches your target daily budget.
-* **Telemetry Analytics Matrix:** A unified developer dashboard mapping live burn allocations across multiple models (GPT-4o, Claude 3.5, Gemini).
-* **Automated Threat Isolation:** Native integration with Discord & Slack Emergency Webhooks to instantly alert your engineering team the millisecond a safety boundary line is crossed.
-
-👉 **[Launch the Free Sandbox Node Here](https://ai-cost-explorer.vercel.app/)**
-*(Unlock Unlimited Tier lifetime access with Razorpay integration directly inside the dashboard).*
+- **Inline Edge Interception (Sub-5ms Latency):** Injects a proxy validation layer between your LLM orchestrator (LangChain, AutoGPT, CrewAI) and downstream API token endpoints.
+- **Micro-Transaction Cost Estimation:** Parses and calculates real-time token metrics based on localized pricing grids before the upstream connection drops context.
+- **Deterministic Circuit Breaker Architecture:** Instantly injects a structural `HALT_PIPELINE` termination sequence the exact millisecond your safety budget limits or burst rate thresholds are threatened.
+- **Live Infrastructure Alerts:** Real-time webhook configuration nodes push critical failure signals directly to your team's **Discord** and **Slack** operation meshes during an active trip.
 
 ---
 
-## 🚀 Integration Overview
+## 🛠️ The Architecture Stack
 
-Sentinel Matrix is managed entirely via our secure console, keeping your proprietary business logic and infrastructure settings private.
+- **Framework Layout:** Built with **Next.js 16 (App Router)** and **TypeScript** for ultra-fast performance and static hydration states.
+- **Component Synchronization:** Implements highly responsive state synchronization hooks between independent system modules (Persistent Navigation Grid + Workspace Console Viewport).
+- **Persistence Node:** Backed by a decoupled telemetry memory structure via **MongoDB & Mongoose** to persist telemetry configurations and sandbox thresholds.
+- **Payment Link Processing Matrix:** Fully prepared interface structures for frictionless subscription lookup validations.
 
-### 1. Initialize the Secure Intercept Routing Layer
-Route your agent execution pipeline through the Sentinel Matrix edge proxy window:
+---
 
-```typescript
-// Example configuration for securing your agent routing environments
-import { sentinelGuard } from 'sentinel-matrix-node'; // Closed-source firewall gateway
+## 🚦 How to Test the Simulator (Sandbox Guide)
 
-export async function POST(req: Request) {
-  const payload = await req.json();
-  
-  // Intercepting transaction payload at the edge window correctly
-  const decision = await sentinelGuard.inspect({
-    userId: "production_node_123",
-    prompt: payload.prompt,
-    model: payload.model
-  });
+1. Head over to the [Live Launch Console](https://ai-cost-explorer.vercel.app/cost-explorer).
+2. Select your targeted routing model from the Model Registry dropdown grid (e.g., Claude 3.5 Sonnet).
+3. Paste a heavily nested, multi-agent recursive execution loop prompt into the input simulator box.
+4. Hit **Transmit Agent Payload** and watch how the active proxy intercept matrix catches anomalous spend footprints or drops code execution securely!
 
-  if (decision.action === 'HALT_PIPELINE') {
-    return new Response(JSON.stringify({ error: "402 CRITICAL HALT: Budget fully exhausted." }), { status: 402 });
-  }
+---
 
-  // Safe to execute downstream LLM pipeline...
-}
+## 📦 Local Development Setup
+
+To run the Sentinel Matrix console locally, follow these deployment steps:
+
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME.git](https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME.git)
+cd YOUR_REPO_NAME
